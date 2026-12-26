@@ -1,0 +1,9 @@
+{
+  "name": "DC Motor (Fan Blade)",
+  "author": "User",
+  "pins": [
+    "M+",
+    "M-"
+  ],
+  "controls": []
+}
