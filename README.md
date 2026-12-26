@@ -1,2 +1,67 @@
-# arduino-radar-motor-dashboard
-Arduino Uno ultrasonic radar with 16x2 LCD telemetry, IR remote control, obstacle alerts, and L293D DC motor driver (simulated in Wokwi).
+# Arduino Ultrasonic Radar & DC Motor Controller
+
+A multi-function embedded system built on the **Arduino Uno** combining a 180° sweeping ultrasonic radar, real-time 16×2 LCD telemetry dashboard, IR remote control, visual/audible obstacle alerts, and an L293D-driven DC motor.
+
+**[Run Live Simulation on Wokwi](https://wokwi.com/projects/484429739009716225)**
+
+## Hardware Demo Videos
+* **[Watch Full Hardware Demo Video 1](https://youtu.be/lsUSpz43ozc)**
+* **[Watch Full Hardware Demo Video 2](https://youtu.be/5SAWPrU96S8)**
+
+![Wokwi Simulation](simulation.png)
+
+## Features
+* **180° Ultrasonic Radar:** Sweeps an HC-SR04 sensor on a servo motor to detect obstacles within `10 cm`.
+* **Obstacle Alerts:** Pauses the sweep when an object is detected, blinking the Red LED and pulsing the buzzer in sync—beep rate speeds up as the obstacle gets closer.
+* **Real-Time LCD Dashboard:** Displays system status (`SYSTEM READY`, `SCANNING: SAFE`, `OBSTACLE DETECT!`) and live telemetry (`D` = motor state, `S` = sweep state, `U` = distance in cm).
+* **IR Remote Control:** Power toggle, radar sweep toggle, DC motor ON/OFF, and motor direction reversal.
+* **Non-Blocking Architecture:** Uses `millis()` and `micros()` state machines (plus Timer2 assignment for `IRremote`) so the servo, ultrasonic sensor, buzzer, LCD, and IR receiver run smoothly without blocking each other.
+
+## Hardware Components
+* Arduino Uno
+* 16×2 LCD Display (parallel mode)
+* HC-SR04 Ultrasonic Sensor
+* Micro Servo Motor (SG90)
+* IR Receiver & IR Remote
+* L293D Motor Driver IC & DC Motor (with fan blade)
+* Buzzer (Active in hardware; passive with software 1 kHz pulse in Wokwi)
+* Green & Red LEDs + 220Ω Resistors
+* Breadboard & Jumper Wires
+
+## Pin Mapping
+
+| Component | Pin |
+| :--- | :--- |
+| **LCD (RS, E, D4, D5, D6, D7)** | `12, 9, 4, 6, 7, 8` |
+| **IR Receiver (DAT)** | `11` |
+| **Servo Motor (PWM)** | `10` |
+| **L293D Motor Driver (EN1, IN1, IN2)** | `5, 2, 3` |
+| **HC-SR04 (ECHO, TRIG)** | `A0, A1` |
+| **Buzzer** | `A2` |
+| **Green LED / Red LED** | `A3 / A4` |
+
+## IR Remote Controls (Wokwi Virtual Remote)
+
+| Button | Command Code | Function |
+| :--- | :--- | :--- |
+| **Power** | `162` | Master System ON / OFF |
+| **Play** | `168` | Start / Stop radar sweep |
+| **0** | `104` | DC Motor ON / OFF |
+| **Return / Repeat** | `176` | Reverse DC motor direction |
+
+## Two Code Versions: Physical Hardware vs. Wokwi Simulation
+Because Wokwi's virtual components behave differently than the physical hardware on the breadboard, this repository accounts for both setups:
+
+* **Wokwi Simulation Code (`sketch.ino` + custom chips):**
+  * Uses custom Wokwi chips (`l293d.chip.c` / `.json` and `dc-motor.chip.c` / `.json`) to simulate the L293D driver and DC motor logic, logging direction (`CW` / `CCW` / `STOPPED`) to the Serial Monitor.
+  * Uses a non-blocking `micros()` 1 kHz square wave to drive Wokwi's passive buzzer without conflicting with `IRremote` on Timer2.
+  * Mapped to Wokwi's virtual IR remote command codes (`162`, `168`, `104`, `176`).
+* **Physical Hardware Code:**
+  * Drives a real L293D IC and DC motor powered by an external supply sharing a common `GND` with the Arduino Uno.
+  * Uses simple `digitalWrite()` calls to drive the physical active buzzer.
+  * Mapped to the physical Elegoo IR remote command codes.
+
+## Libraries Used
+* `IRremote`
+* `Servo`
+* `LiquidCrystal`
