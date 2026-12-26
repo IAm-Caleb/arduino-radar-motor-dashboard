@@ -8,7 +8,15 @@ A multi-function embedded system built on the **Arduino Uno** combining a 180° 
 * **[Watch Full Hardware Demo Video 1](https://youtu.be/lsUSpz43ozc)**
 * **[Watch Full Hardware Demo Video 2](https://youtu.be/5SAWPrU96S8)**
 
-![Wokwi Simulation](simulation.png)
+## Physical Hardware Build
+![Physical Build 1](physical_picture_1.jpeg)
+![Physical Build 2](physical_picture_2.jpeg)
+
+## Wokwi Simulation Screenshots
+![Wokwi Simulation 1](wokwi_simulation_1.png)
+![Wokwi Simulation 2](wokwi_simulation_2.png)
+![Wokwi Simulation 3](wokwi_simulation_3.png)
+![Wokwi Simulation 4](wokwi_simulation_4.png)
 
 ## Features
 * **180° Ultrasonic Radar:** Sweeps an HC-SR04 sensor on a servo motor to detect obstacles within `10 cm`.
@@ -50,13 +58,13 @@ A multi-function embedded system built on the **Arduino Uno** combining a 180° 
 | **Return / Repeat** | `176` | Reverse DC motor direction |
 
 ## Two Code Versions: Physical Hardware vs. Wokwi Simulation
-Because Wokwi's virtual components behave differently than the physical hardware on the breadboard, this repository accounts for both setups:
+Because Wokwi's virtual components behave differently than the physical hardware on the breadboard, this repository includes separate sketches for each setup:
 
-* **Wokwi Simulation Code (`sketch.ino` + custom chips):**
-  * Uses custom Wokwi chips (`l293d.chip.c` / `.json` and `dc-motor.chip.c` / `.json`) to simulate the L293D driver and DC motor logic, logging direction (`CW` / `CCW` / `STOPPED`) to the Serial Monitor.
+* **Wokwi Simulation Code ([`sketch.ino`](sketch.ino) + custom chips):**
+  * Uses custom Wokwi chips ([`l293d.chip.c`](l293d.chip.c), [`l293d.chip.json`](l293d.chip.json), [`dc-motor.chip.c`](dc-motor.chip.c), [`dc-motor.chip.json`](dc-motor.chip.json)) to simulate the L293D driver and DC motor logic, logging direction (`CW` / `CCW` / `STOPPED`) to the Serial Monitor.
   * Uses a non-blocking `micros()` 1 kHz square wave to drive Wokwi's passive buzzer without conflicting with `IRremote` on Timer2.
   * Mapped to Wokwi's virtual IR remote command codes (`162`, `168`, `104`, `176`).
-* **Physical Hardware Code:**
+* **Physical Hardware Code ([`radar_system_real_life_code.ino`](radar_system_real_life_code.ino)):**
   * Drives a real L293D IC and DC motor powered by an external supply sharing a common `GND` with the Arduino Uno.
   * Uses simple `digitalWrite()` calls to drive the physical active buzzer.
   * Mapped to the physical Elegoo IR remote command codes.
